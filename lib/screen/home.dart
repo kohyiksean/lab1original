@@ -1,5 +1,7 @@
+
 import 'package:material_ui/material_ui.dart';
 import 'package:testlab2/block.dart';
+import 'package:testlab2/component/mood_selector.dart';
 
 class Home extends StatelessWidget {
   final bool isDarkMode;
@@ -11,26 +13,37 @@ class Home extends StatelessWidget {
     required this.onToggleTheme,
   });
 
+  // Lecturer's function
+  void doSomething(String name) {
+    print('Hello $name');
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
+          onPressed: () {
+            doSomething('Dawood');
+          },
           icon: const Icon(Icons.admin_panel_settings),
-          onPressed: onToggleTheme,
         ),
         title: const Center(child: Text('My First App')),
         actions: [
           IconButton(
-            icon: Icon(isDarkMode ? Icons.light_mode : Icons.dark_mode),
+            icon: Icon(
+              isDarkMode ? Icons.light_mode : Icons.dark_mode,
+            ),
             onPressed: onToggleTheme,
           ),
         ],
       ),
+
       body: Center(
         child: Column(
           children: [
             const SizedBox(height: 40),
+
             ClipOval(
               child: Image.asset(
                 'assets/staivell.png',
@@ -39,7 +52,9 @@ class Home extends StatelessWidget {
                 fit: BoxFit.cover,
               ),
             ),
+
             const SizedBox(height: 30),
+
             const Text(
               'Koh Yik Sean',
               style: TextStyle(
@@ -49,17 +64,32 @@ class Home extends StatelessWidget {
                 backgroundColor: Colors.blue,
               ),
             ),
+
             const SizedBox(height: 10),
+
+            // Mood Selector (New)
+            const MoodSelector(),
+
+            const SizedBox(height: 10),
+
+            // Student Container
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 19, vertical: 3),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 19,
+                vertical: 3,
+              ),
               decoration: BoxDecoration(
-                color: Colors.redAccent,
+                color: Colors.black,
                 borderRadius: BorderRadius.circular(10),
               ),
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.email, color: Colors.white),
+                  Icon(
+                    Icons.school,
+                    size: 18,
+                    color: Colors.white,
+                  ),
                   SizedBox(width: 10),
                   Text(
                     'Student',
@@ -71,10 +101,14 @@ class Home extends StatelessWidget {
                 ],
               ),
             ),
+
             const SizedBox(height: 30),
+
+            // Block Widgets
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14),
               child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Expanded(
                     child: Block(
@@ -100,7 +134,6 @@ class Home extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 30),
           ],
         ),
       ),
