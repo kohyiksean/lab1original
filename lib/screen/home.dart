@@ -1,4 +1,5 @@
 
+
 import 'package:material_ui/material_ui.dart';
 import 'package:testlab2/block.dart';
 import 'package:testlab2/component/mood_selector.dart';
@@ -6,11 +7,13 @@ import 'package:testlab2/component/mood_selector.dart';
 class Home extends StatelessWidget {
   final bool isDarkMode;
   final VoidCallback onToggleTheme;
+  final Widget bottomBar;
 
   const Home({
     super.key,
     required this.isDarkMode,
     required this.onToggleTheme,
+    required this.bottomBar,
   });
 
   // Lecturer's function
@@ -137,6 +140,9 @@ class Home extends StatelessWidget {
           ],
         ),
       ),
+
+      // Bottom Navigation Bar
+      bottomNavigationBar: bottomBar,
     );
   }
 }
